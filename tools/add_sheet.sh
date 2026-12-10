@@ -35,7 +35,7 @@ git pull -q --ff-only
 
 other=$(find site/sheets -name "$slug.md" ! -path "$dest" | head -1)
 if [ -n "$other" ]; then
-  echo "同じスラッグのシートが別のチャンネルにある: $other（チャンネルを移すなら、git mv で動かす PR を別に出す）" >&2
+  echo "同じスラッグのシートが別のチャンネルにある: ${other}（チャンネルを移すなら、git mv で動かす PR を別に出す）" >&2
   exit 1
 fi
 
@@ -58,7 +58,7 @@ if ! python3 tools/build.py --check; then
   exit 1
 fi
 
-msg="シートを$verb: $title（$ch）"
+msg="シートを$verb: ${title}（${ch}）"
 git add "$dest"
 git commit -q -m "$msg"
 git push -q -u origin "$branch"
