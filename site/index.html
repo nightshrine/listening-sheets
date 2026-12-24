@@ -504,10 +504,17 @@ async function openSheet(p) {
     <div class="seg"><button class="btn" data-act="tr" aria-pressed="${PREFS.tr}" title="日本語訳を表示する／隠す">訳</button>
     <button class="btn" data-act="notes" aria-pressed="${PREFS.notes}" title="文法・単語の解説を表示する／隠す">解説</button>
     <button class="btn sq" data-act="zm" aria-label="文字を小さく">A−</button><button class="btn sq" data-act="zp" aria-label="文字を大きく">A+</button></div>`);
-  const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.c === UNSORTED ? "" : s.c + " ") + title);
+  // 「動画: <URL>」の行があれば、その動画へのリンクにする（無ければ YouTube で探すリンク）
+  let video = "";
+  for (const part of doc.parts) {
+    if (part.k !== "intro" || video) continue;
+    const j = part.lines.findIndex(l => /^\s*(動画|video|url)\s*[:：]\s*https?:\/\/\S+\s*$/i.test(l));
+    if (j >= 0) { video = part.lines[j].match(/https?:\/\/\S+/)[0]; part.lines.splice(j, 1); }
+  }
+  const yt = video || "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.c === UNSORTED ? "" : s.c + " ") + title);
   const ps = POS[p];
   let h = `<div class="wrap"><header class="shead"><div class="ch">${esc(folder)}</div><h1>${inline(title)}</h1>
-    <div class="m"><span>${s.n} 文</span>${s.c !== folder ? `<span>${esc(s.c)}</span>` : ""}<a href="${yt}" target="_blank" rel="noopener">YouTube で動画を探す ↗</a></div></header>`;
+    <div class="m"><span>${s.n} 文</span>${s.c !== folder ? `<span>${esc(s.c)}</span>` : ""}<a href="${esc(yt)}" target="_blank" rel="noopener">${video ? "動画を見る ↗" : "YouTube で動画を探す ↗"}</a></div></header>`;
   if (ps && ps.i > 0) h += `<div class="banner"><span>前回は <b>#${esc(ps.num || ps.i + 1)}</b> まで読みました</span><button class="btn" data-act="resume">続きから</button></div>`;
   h += `<p class="help">上の「訳」「解説」で表示を切り替えられます。訳を隠しているときは、ぼかした訳をクリックするとその文だけ出ます。</p>`;
   let idx = 0;
