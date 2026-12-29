@@ -17,7 +17,7 @@
   --ok: #3ddc97; --okbg: rgba(61, 220, 151, .12);
   --mast: #f5bd4f; --mastbg: rgba(245, 189, 79, .13);
   --warn: #ff8a4c; --warnbg: rgba(255, 138, 76, .13); --danger: #ff6b5e;
-  --track: #1f2430;
+  --track: #1f2430; --ok2: #24634d;
   --shadow: inset 0 1px 0 rgba(255, 255, 255, .03), 0 24px 40px -28px rgba(0, 0, 0, .7);
   --f-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
   --f-disp: "Barlow Condensed", "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
@@ -34,7 +34,7 @@
     --ok: #0a875a; --okbg: #e2f3eb;
     --mast: #a06e00; --mastbg: #fcf2d6;
     --warn: #c2500f; --warnbg: #fdeadb; --danger: #c0392b;
-    --track: #e8e8e2;
+    --track: #e8e8e2; --ok2: #9ed2bd;
     --shadow: 0 1px 2px rgba(13, 15, 19, .04), 0 18px 32px -26px rgba(13, 15, 19, .22);
   }
 }
@@ -82,6 +82,51 @@ button { cursor: pointer; }
 .resume .t { font-weight: 650; margin-top: 4px; }
 .resume .m { color: var(--sub); font-size: 12px; }
 .resume .go { margin-left: auto; font-size: 20px; color: var(--sub); }
+/* 目標と進捗。色は 3 つだけ: 聴ける = 緑 / 読める = 薄い緑 / まだ = 地の色 */
+.panel { margin-top: 24px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.panel h2, .panel h3 { margin: 0; font-weight: 700; }
+.panel h2 { font-size: 15px; line-height: 1.4; }
+.panel h3 { font-size: 13px; line-height: 1.5; }
+.ptop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 34px; }
+.big { margin-top: 6px; font: 700 46px/1 var(--f-disp); font-variant-numeric: tabular-nums; }
+.big small { font: 500 14px/1 var(--f-ui); color: var(--sub); margin-left: 6px; }
+.gbar { height: 8px; margin: 12px 0 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.gbar i { display: block; height: 100%; background: var(--ok); border-radius: 4px; }
+.say { margin: 0; color: var(--sub); font-size: 13px; }
+.say b { color: var(--ink); }
+.goalrow { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.goalrow .field { width: 84px; font-size: 16px; }
+.cols { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; position: relative; }
+.col { flex: 1; min-width: 0; text-align: center; font-size: 11px; line-height: 1.5; color: var(--sub); font-variant-numeric: tabular-nums; }
+.col .n { color: var(--ink); min-height: 1.5em; }
+.col .b { height: 74px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); }
+.col .b i { width: 100%; max-width: 24px; background: var(--ok); border-radius: 4px 4px 0 0; }
+.col.now { color: var(--ink); font-weight: 700; }
+.goalline { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--sub); pointer-events: none; }
+.got { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.got div { font: 700 30px/1 var(--f-disp); font-variant-numeric: tabular-nums; }
+.got small { display: flex; align-items: center; gap: 6px; font: 500 12px/1.5 var(--f-ui); color: var(--sub); margin-bottom: 5px; }
+.got em { display: block; font: 500 12px/1.5 var(--f-ui); color: var(--sub); margin-top: 5px; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--track); }
+.dot.h, .seg3 .h { background: var(--ok); }
+.dot.r, .seg3 .r { background: var(--ok2); }
+.dues { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.dues ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.dues li a { display: flex; gap: 12px; padding: 5px 0; text-decoration: none; }
+.dues li a:hover { text-decoration: underline; }
+.dues li span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dues li span:last-child { color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.morebtn { margin-top: 16px; }
+.more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 20px; }
+.rows { margin-top: 10px; display: grid; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.rows > div { display: grid; grid-template-columns: 62px minmax(0, 1fr) 132px; gap: 10px; align-items: center; }
+.rows span:last-child { color: var(--sub); }
+.rows span:last-child b { color: var(--ink); }
+.seg3 { display: flex; height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.seg3 i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12px; color: var(--sub); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fine { margin: 8px 0 0; color: var(--sub); font-size: 12px; }
 .tools { display: flex; gap: 8px; align-items: center; margin: 26px 0 4px; }
 .search { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 9px 14px; }
 .editbox { margin-top: 12px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; background: var(--card2); font-size: 13px; color: var(--sub); }
@@ -106,7 +151,8 @@ a.sheet:hover { background: var(--wash); }
 .sheet .m .at { color: var(--ok); }
 .sheet .m .done { color: var(--mast); }
 .prog { height: 3px; max-width: 240px; margin-top: 7px; background: var(--track); border-radius: 2px; overflow: hidden; }
-.prog i { display: block; height: 100%; background: var(--ok); }
+.prog i { display: block; height: 100%; background: var(--sub); }
+.sheet .seg3 { height: 5px; max-width: 240px; margin-top: 7px; }
 .pill { font: 600 10px/1.6 var(--f-mono); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; color: var(--sub); }
 .sheet select { max-width: 42%; }
 .newin { display: flex; gap: 6px; margin-top: 8px; }
@@ -155,6 +201,24 @@ code { font: .88em var(--f-mono); padding: 0 4px; border-radius: 5px; background
 .hide-notes .notes { display: none; }
 .hide-notes .nbtn { display: inline-block; }
 .hide-notes .card.show-notes .notes { display: block; margin-top: 8px; }
+/* 3 択の記録 */
+.rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 2px 0 12px; }
+.ans { display: flex; flex-wrap: wrap; gap: 6px; }
+.rst { color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; }
+.rst b { color: var(--ok); }
+.rst .due { color: var(--warn); font-weight: 600; }
+.peek { display: none; }
+.hide-en .card:not(.open) :is(.en, .py, .tr, .other) { filter: blur(9px); cursor: pointer; -webkit-user-select: none; user-select: none; }
+.hide-en .card:not(.open) :is(.ans, .notes, .nbtn) { display: none; }
+.hide-en .card:not(.open) .peek { display: inline-block; }
+.srec { margin-top: 14px; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.srec b { color: var(--ink); }
+.srec .seg3 { height: 8px; margin: 0 0 8px; max-width: 420px; }
+.srec p { margin: 4px 0 0; }
+.chips a { display: inline-block; margin: 0 8px 0 0; color: var(--ink); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 12px;
+  background: var(--accent); color: var(--accent-ink); font-size: 14px; }
+.wkbar { color: var(--sub); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .end { margin-top: 30px; text-align: center; }
 
 @media (max-width: 600px) {
@@ -163,6 +227,15 @@ code { font: .88em var(--f-mono); padding: 0 4px; border-radius: 5px; background
   .wrap { padding: 0 14px 80px; }
   .btn { padding: 6px 10px; }
   .btn.sq { min-width: 30px; padding: 6px 7px; }
+  .bar .seg { gap: 4px; }
+  .bar .btn { padding: 6px 8px; }
+  .wkbar, .back span { display: none; }
+  .panel { padding: 16px; }
+  .cols { gap: 4px; }
+  .col { font-size: 10.5px; }
+  .ptop { grid-template-columns: minmax(0, 1fr); }
+  .got { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rows > div { grid-template-columns: 44px minmax(0, 1fr) 118px; gap: 8px; }
   .card { grid-template-columns: minmax(0, 1fr); }
   .num { text-align: left; padding: 0 0 6px; font-size: 14px; }
   .sheet { flex-wrap: wrap; }
@@ -173,12 +246,13 @@ code { font: .88em var(--f-mono); padding: 0 4px; border-radius: 5px; background
 <body>
 <div class="bar"><div class="bar-in" id="bar"></div></div>
 <main id="app"></main>
+<div class="toast" id="toast" role="status" hidden></div>
 <script>
 "use strict";
 // 一覧（sheets.json）は tools/build.py が site/sheets/<チャンネル名>/<スラッグ>.md から作る。
 // フォルダの名前・順番・どのシートをどのフォルダに入れるかは、見ている人が変えられる（ブラウザの localStorage に保存）。
 // 初期状態はチャンネルごと（リポジトリのフォルダのとおり）。
-const K = { layout: "lsheets.layout.v1", prefs: "lsheets.prefs.v1", pos: "lsheets.pos.v1", last: "lsheets.last.v1" };
+const K = { layout: "lsheets.layout.v1", prefs: "lsheets.prefs.v1", pos: "lsheets.pos.v1", last: "lsheets.last.v1", rec: "lsheets.rec.v1", goal: "lsheets.goal.v1" };
 const UNSORTED = "未分類";
 const ZOOM = [0.88, 1, 1.12, 1.26, 1.4];
 const ICON = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".08"/><g fill="var(--ok)"><rect x="6" y="13" width="3" height="6" rx="1.5"/><rect x="11" y="9" width="3" height="14" rx="1.5"/><rect x="16" y="6" width="3" height="20" rx="1.5"/><rect x="21" y="11" width="3" height="10" rx="1.5"/></g></svg>`;
@@ -194,9 +268,124 @@ const blankLayout = () => ({ order: [], alias: {}, assign: {}, closed: {} });
 
 let SHEETS = [];
 let LAYOUT = read(K.layout, blankLayout());
-const PREFS = read(K.prefs, { tr: true, notes: true, z: 1 });
+const PREFS = read(K.prefs, { en: true, tr: true, notes: true, z: 1, more: false });
 const POS = read(K.pos, {});
 let editing = false, query = "", libScroll = 0, onLib = false, io = null, saveTimer = 0;
+
+// ---------- 3 択の記録と集計 ----------
+// REC[スラッグ][シートの何番目の文か（1 から）] = [日 × 10 + 答え, ...]（日の順。1 日に 1 つ）
+//   日 = 端末の日付を 1970-01-01 から数えた日数 / 答え = 1 分からなかった・2 読めば分かった・3 聞き取れた
+// 番号が鍵なので、公開したシートの文を途中で増やす・減らすと、記録がずれる。
+// 聴ける文 = 最後の答えが「聞き取れた」で、その前に聞き取れなかった日があれば、そこから GAP 日以上あいている文
+// 読める文 = 最後の答えが「聞き取れた」か「読めば分かった」の文
+// 聴ける語・読める語 = 聴ける文・読める文の 2 つ以上に出てきた語（site/words.json。英語のシートだけ）
+const GAP = 7, GOAL = 140, GOAL_MAX = 5000;
+const dayOf = t => { const d = new Date(t); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const monday = d => d - (d + 3) % 7;
+const mdText = d => { const x = new Date(d * 864e5); return `${x.getUTCMonth() + 1}/${x.getUTCDate()}`; };
+const monthOf = d => { const x = new Date(d * 864e5); return x.getUTCFullYear() * 12 + x.getUTCMonth(); };
+
+function cleanRec(v) {
+  // 壊れた記録・知らない形は捨てる
+  const out = Object.create(null), isObj = o => o && typeof o === "object" && !Array.isArray(o);
+  if (!isObj(v)) return out;
+  for (const s of Object.keys(v)) {
+    if (!isObj(v[s])) continue;
+    for (const i of Object.keys(v[s])) {
+      if (!/^[1-9]\d{0,4}$/.test(i) || !Array.isArray(v[s][i])) continue;
+      const by = new Map();
+      for (const e of v[s][i]) if (Number.isInteger(e) && e % 10 >= 1 && e % 10 <= 3 && e >= 1e5 && e < 1e6) by.set(Math.floor(e / 10), e);
+      if (by.size) (out[s] = out[s] || {})[i] = [...by.values()].sort((a, b) => a - b);
+    }
+  }
+  return out;
+}
+function putAnswer(rec, slug, i, r, day) {
+  // その日の答えを入れる。同じ答えをもう一度押したら、その日の答えを取り消す
+  const ev = ((rec[slug] || {})[i] || []).slice(), at = ev.findIndex(e => Math.floor(e / 10) === day);
+  if (at >= 0 && ev[at] % 10 === r) ev.splice(at, 1);
+  else if (at >= 0) ev[at] = day * 10 + r;
+  else { ev.push(day * 10 + r); ev.sort((a, b) => a - b); }
+  if (ev.length) (rec[slug] = rec[slug] || {})[i] = ev;
+  else if (rec[slug]) { delete rec[slug][i]; if (!Object.keys(rec[slug]).length) delete rec[slug]; }
+  return rec;
+}
+function stateOf(ev, today) {
+  if (!ev || !ev.length) return null;
+  let miss = null;
+  for (const e of ev) if (e % 10 < 3) miss = Math.floor(e / 10);
+  const last = ev[ev.length - 1], r = last % 10, d = Math.floor(last / 10);
+  const heard = r === 3 && (miss === null || d - miss >= GAP);
+  return { r, d, heard, read: r >= 2, from: heard ? null : miss + GAP, due: !heard && today >= miss + GAP };
+}
+function tally(rec, sheets, words, today) {
+  const wk = monday(today), info = new Map(sheets.map(s => [s.s, s]));
+  const o = { week: Array(7).fill(0), weeks: Array(8).fill(0), total: 0, heard: 0, read: 0, by: new Map(), months: new Map(), any: false,
+    words: null };
+  const hw = words && new Uint16Array(words.l.length), rw = words && new Uint16Array(words.l.length);
+  for (const slug of Object.keys(rec)) {
+    const s = info.get(slug), b = { heard: 0, read: 0, miss: 0, due: [] };
+    for (const i of Object.keys(rec[slug])) {
+      const ev = rec[slug][i];
+      for (const e of ev) {
+        const d = Math.floor(e / 10), w = 7 + (monday(d) - wk) / 7;
+        if (w >= 0 && w <= 7) o.weeks[w]++;
+        if (w === 7) o.week[d - wk]++;
+        o.any = true;
+      }
+      if (!s || +i > s.n) continue;
+      const st = stateOf(ev, today);
+      if (st.heard) b.heard++; else if (st.read) b.read++; else b.miss++;
+      if (st.due) b.due.push(+i);
+      if (s.l === "en") {
+        const m = monthOf(Math.floor(ev[0] / 10)), x = o.months.get(m) || [0, 0];
+        x[0] += ev[0] % 10 === 3; x[1]++; o.months.set(m, x);
+      }
+      const ids = words && words.s[slug] && words.s[slug][i - 1];
+      if (ids && st.read) for (const k of ids) { rw[k]++; if (st.heard) hw[k]++; }
+    }
+    if (!s) continue;
+    b.due.sort((x, y) => x - y);
+    o.by.set(slug, b); o.heard += b.heard; o.read += b.heard + b.read;
+  }
+  o.total = o.weeks[7];
+  if (words) {
+    // レベルごと。all = シートのどこかで 2 文以上に出てくる語
+    const lv = [1, 2, 3, 4, 5].map(() => ({ all: 0, read: 0, heard: 0 }));
+    for (let k = 0; k < words.l.length; k++) {
+      const x = lv[Math.min(4, words.l[k] - 1)];
+      x.all += words.all[k] >= 2; x.read += rw[k] >= 2; x.heard += hw[k] >= 2;
+    }
+    const sum = (f, from) => lv.slice(from).reduce((a, x) => a + x[f], 0);
+    o.words = { lv, read: sum("read", 0), heard: sum("heard", 0), readUp: sum("read", 2), heardUp: sum("heard", 2) };
+  }
+  return o;
+}
+function cleanWords(j) {
+  const w = { l: j.l, s: j.s, all: new Uint16Array(j.l.length) };
+  for (const s of Object.values(j.s)) for (const ids of s) for (const k of ids) w.all[k]++;
+  return w;
+}
+// ---------- 記録の読み書き ----------
+const loadRec = () => { try { return cleanRec(JSON.parse(localStorage.getItem(K.rec))); } catch (e) { return cleanRec(null); } };
+const loadGoal = () => { const w = read(K.goal, {}).w; return Number.isInteger(w) && w >= 1 && w <= GOAL_MAX ? w : GOAL; };
+let REC = loadRec(), WORDS = null, wordsErr = false, today = dayOf(Date.now()), toastTimer = 0;
+const tallyNow = () => tally(REC, SHEETS, WORDS, today);
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 4000);
+}
+function answer(slug, i, r) {
+  // 別のタブで付けた記録を消さないように、保存されている物を読み直してから 1 文だけ変える
+  today = dayOf(Date.now());
+  const before = tally(loadRec(), SHEETS, null, today).total;
+  REC = putAnswer(loadRec(), slug, i, r, today);
+  try { localStorage.setItem(K.rec, JSON.stringify(REC)); }
+  catch (e) { REC = loadRec(); toast("記録を保存できませんでした（ブラウザの保存容量か設定のため）"); return; }
+  const goal = loadGoal(), after = tallyNow().total;
+  if (before < goal && after >= goal) toast(`今週の目標 ${goal} 文を達成しました`);
+}
 
 // ---------- フォルダ（見ている人が変えられる並び） ----------
 const byPath = p => SHEETS.find(s => s.p === p);
@@ -278,13 +467,54 @@ function posText(s) {
   if ((ps.m || 0) + 1 >= s.n) return `<span class="done">読了</span>`;
   return `<span class="at">続き #${esc(ps.num || ps.i + 1)}</span>`;
 }
-function progBar(s) {
+const seg3 = (heard, read, all) => `<div class="seg3"><i class="h" style="width:${heard / all * 100}%"></i><i class="r" style="width:${read / all * 100}%"></i></div>`;
+function progBar(s, b) {
+  if (b) return seg3(b.heard, b.read, s.n);
   const ps = POS[s.p];
   if (!ps) return "";
   const pct = Math.min(100, Math.round(((ps.m || 0) + 1) / s.n * 100));
   return `<div class="prog"><i style="width:${pct}%"></i></div>`;
 }
+const DOW = ["月", "火", "水", "木", "金", "土", "日"];
+function colsHtml(vals, labels, now, line) {
+  const max = Math.max(1, line || 0, ...vals);
+  return `<div class="cols">${vals.map((v, i) => `<div class="col${i === now ? " now" : ""}"><div class="n">${v || ""}</div>
+    <div class="b"><i style="height:${v ? Math.max(4, v / max * 100) : 0}%"></i></div>${labels[i]}</div>`).join("")}
+    ${line ? `<div class="goalline" style="bottom:calc(16.5px + 74px * ${line / max})"></div>` : ""}</div>`;
+}
+function panelHtml(o) {
+  const goal = loadGoal(), left = goal - o.total, days = 7 - (today - monday(today));
+  const say = left > 0 ? `あと <b>${left}</b> 文。${days > 1 ? `日曜まで 1 日 <b>${Math.ceil(left / days)}</b> 文で届きます` : "今日が今週の最後の日です"}`
+    : `<b>達成しました</b>${left < 0 ? `（${-left} 文多い）` : ""}`;
+  const w = o.words, num = v => v.toLocaleString(), wn = (f, up) => w ? num(w[f]) + `<em>B1 以上 ${num(w[up])}</em>` : `–<em>${wordsErr ? "語の表を読めませんでした" : "読み込み中"}</em>`;
+  let h = `<section class="panel" aria-label="目標と進捗"><div class="ptop"><div><h2>今週</h2>
+    <div class="big">${num(o.total)}<small>/ ${num(goal)} 文</small></div>
+    <div class="gbar"><i style="width:${Math.min(100, o.total / goal * 100)}%"></i></div><p class="say">${say}</p>
+    <div class="goalrow"><button class="btn" data-act="goal" aria-expanded="false">目標を変える</button>
+    <span id="goalbox" hidden>1 週間に <input class="field" id="goaln" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="${goal}" aria-label="1 週間の目標の文の数"> 文
+    <button class="btn" data-act="goalset">決める</button></span></div></div>
+    <div><h2>日ごと</h2>${colsHtml(o.week, DOW, today - monday(today))}</div></div>
+    <div class="got"><div><small><i class="dot r"></i>読める文</small>${num(o.read)}</div><div><small><i class="dot h"></i>聴ける文</small>${num(o.heard)}</div>
+    <div><small><i class="dot r"></i>読める語</small>${wn("read", "readUp")}</div><div><small><i class="dot h"></i>聴ける語</small>${wn("heard", "heardUp")}</div></div>`;
+  if (!o.any) h += `<p class="fine">シートを開いて、1 文ごとに「聞き取れた」「読めば分かった」「分からなかった」を押すと、ここに数が出ます。</p>`;
+  const due = SHEETS.filter(s => o.by.has(s.s) && o.by.get(s.s).due.length).sort((a, b) => o.by.get(b.s).due.length - o.by.get(a.s).due.length);
+  if (due.length) h += `<div class="dues"><h3>聴き直す文 ${num(due.reduce((a, s) => a + o.by.get(s.s).due.length, 0))}</h3><ul>${due.slice(0, 3).map(s =>
+    `<li><a href="${sheetHash(s.p)}"><span>${esc(s.t)}</span><span>${o.by.get(s.s).due.length} 文</span></a></li>`).join("")}</ul>${due.length > 3 ? `<p class="fine">ほかに ${due.length - 3} 本</p>` : ""}</div>`;
+  h += `<button class="btn morebtn" data-act="more" aria-expanded="${!!PREFS.more}">${PREFS.more ? "閉じる" : "くわしく見る"}</button>`;
+  if (PREFS.more) {
+    const wk = monday(today), ms = [...o.months].sort((a, b) => b[0] - a[0]).slice(0, 6);
+    h += `<div class="more"><div><h3>週ごとの文の数</h3>${colsHtml(o.weeks, o.weeks.map((_, i) => mdText(wk - (7 - i) * 7)), 7, goal)}<p class="fine">点線はいまの目標（${num(goal)} 文）。日付は週の始まりの月曜日です。</p></div>
+      <div><h3>初めて聴いて聞き取れた割合</h3>${ms.length ? `<div class="rows">${ms.map(([m, x]) => `<div><span>${Math.floor(m / 12) === Math.floor(monthOf(today) / 12) ? "" : Math.floor(m / 12) + "/"}${m % 12 + 1} 月</span>${seg3(x[0], 0, x[1])}<span><b>${Math.round(x[0] / x[1] * 100)}%</b>（${num(x[0])} / ${num(x[1])} 文）</span></div>`).join("")}</div>` : `<p class="fine">まだ記録がありません。</p>`}
+      <p class="fine">英語のシートで、その文に初めて付けた答えだけで計算します。動画の難しさでも変わります。</p></div>`;
+    if (w) h += `<div><h3>レベルごとの語</h3><div class="legend"><span><i class="dot h"></i>聴ける</span><span><i class="dot r"></i>読める</span><span><i class="dot"></i>まだ</span></div>
+      <div class="rows">${w.lv.map((x, i) => `<div><span>${["A1", "A2", "B1", "B2", "C1–C2"][i]}</span>${seg3(x.heard, x.read - x.heard, x.all || 1)}<span><b>${num(x.heard)}</b> · ${num(x.read)} / ${num(x.all)} 語</span></div>`).join("")}</div>
+      <p class="fine">右の数は「聴ける · 読める / 全部」。聴ける文・読める文の 2 つ以上に出てきた語を数えます。全部は、英語のシートの 2 文以上に出てくる語です。人名など、レベルの表に無い語は数えません。</p></div>`;
+    h += `</div>`;
+  }
+  return h + `</section>`;
+}
 function renderLib(restore) {
+  today = dayOf(Date.now());
   if (io) { io.disconnect(); io = null; }
   document.title = "Listening Sheets";
   document.body.className = "";
@@ -300,6 +530,8 @@ function renderLib(restore) {
     h += `<a class="resume" href="${sheetHash(ls.p)}"><div><div class="k">Continue</div><div class="t">${esc(ls.t)}</div>
       <div class="m">${esc(folderOf(ls))} · #${esc(POS[ls.p].num || POS[ls.p].i + 1)} まで読んだ</div></div><span class="go">→</span></a>`;
   }
+  const got = tallyNow();
+  if (!editing) h += panelHtml(got);
   h += `<div class="tools"><input class="search" id="q" type="search" placeholder="タイトル・チャンネルで探す" value="${esc(query)}" autocomplete="off">
     <button class="btn" data-act="edit" aria-pressed="${editing}">${editing ? "編集を終える" : "フォルダを編集"}</button></div>`;
   if (editing) {
@@ -323,7 +555,8 @@ function renderLib(restore) {
     h += `<div class="list">`;
     if (!f.sheets.length) h += `<div class="empty">空のフォルダ。下のシートの「フォルダ」で選ぶと入ります。</div>`;
     for (const s of f.sheets) {
-      const meta = `<span>${s.n} 文</span>${s.l === "zh" ? `<span class="pill">中文</span>` : ""}${f.name !== s.c ? `<span>${esc(s.c)}</span>` : ""}${posText(s)}`;
+      const b = got.by.get(s.s);
+      const meta = `<span>${s.n} 文</span>${s.l === "zh" ? `<span class="pill">中文</span>` : ""}${f.name !== s.c ? `<span>${esc(s.c)}</span>` : ""}${posText(s)}${b ? `<span>聴ける ${b.heard} · 読める ${b.heard + b.read}</span>` : ""}`;
       const hay = esc((s.t + " " + s.c + " " + f.name + " " + s.s).toLowerCase());
       if (editing) {
         const opts = names.map(n => `<option value="${esc(n)}"${n === f.name ? " selected" : ""}>${esc(n)}</option>`).join("");
@@ -331,14 +564,14 @@ function renderLib(restore) {
           <div class="newin" hidden><input class="field" placeholder="新しいフォルダの名前"><button class="btn" data-act="mvnew">移す</button></div></div>
           <select class="field mv" aria-label="フォルダ">${opts}<option value="__new">＋ 新しいフォルダ…</option></select></div>`;
       } else {
-        h += `<a class="sheet" href="${sheetHash(s.p)}" data-hay="${hay}"><div class="main"><div class="t">${esc(s.t)}</div><div class="m">${meta}</div>${progBar(s)}</div></a>`;
+        h += `<a class="sheet" href="${sheetHash(s.p)}" data-hay="${hay}"><div class="main"><div class="t">${esc(s.t)}</div><div class="m">${meta}</div>${progBar(s, b)}</div></a>`;
       }
     }
     h += `</div></section>`;
   }
   h += `<p class="none" id="none" hidden>見つかりませんでした</p>
     <p class="foot">各動画の内容の権利は、それぞれの制作者にあります。シートは個人の英語学習のために、動画の文字起こしに日本語訳と解説を付けたものです。<br>
-    読んだ位置・フォルダの並びは、このブラウザに保存されます。</p></div>`;
+    読んだ位置・3 択の記録・目標・フォルダの並びは、このブラウザに保存されます。</p></div>`;
   app.innerHTML = h;
   filterLib();
   window.scrollTo(0, restore ? libScroll : 0);
@@ -373,14 +606,23 @@ app.addEventListener("keydown", e => {
   const t = e.target;
   if (t.classList.contains("fname")) t.blur();
   else if (t.id === "newf") $('[data-act="newf"]').click();
+  else if (t.id === "goaln") $('[data-act="goalset"]').click();
   else if (t.closest(".newin")) $('[data-act="mvnew"]', t.closest(".newin")).click();
 });
 let resetArmed = 0;
 app.addEventListener("click", e => {
   const b = e.target.closest("[data-act]");
   if (!b) return sheetClick(e);
+  if (b.dataset.act === "jump") e.preventDefault();
   const act = b.dataset.act, sec = b.closest(".folder"), f = sec && sec.dataset.f;
   if (act === "fold") { LAYOUT.closed[f] = !LAYOUT.closed[f]; if (!LAYOUT.closed[f]) delete LAYOUT.closed[f]; write(K.layout, LAYOUT); sec.classList.toggle("closed"); b.setAttribute("aria-expanded", !sec.classList.contains("closed")); }
+  else if (act === "goal") { const g = $("#goalbox"); g.hidden = !g.hidden; b.setAttribute("aria-expanded", !g.hidden); if (!g.hidden) { $("#goaln").focus(); $("#goaln").select(); } }
+  else if (act === "goalset") {
+    const x = $("#goaln").value.normalize("NFKC").trim(), v = /^\d+$/.test(x) ? +x : 0;
+    if (v < 1 || v > GOAL_MAX) { toast(`目標は 1〜${GOAL_MAX} の整数で入れてください`); $("#goaln").focus(); return; }
+    write(K.goal, { w: v }); relib();
+  }
+  else if (act === "more") { PREFS.more = !PREFS.more; write(K.prefs, PREFS); relib(); }
   else if (act === "edit") { editing = !editing; relib(); }
   else if (act === "up" || act === "down") { shiftFolder(f, act === "up" ? -1 : 1); relib(); }
   else if (act === "del") { dropFolder(f); relib(); }
@@ -436,6 +678,7 @@ function parseSheet(md) {
   push();
   return { title, parts };
 }
+const ANS = ["", "分からなかった", "読めば分かった", "聞き取れた"];
 const TAGS = [[/^(grammar|文法)$/i, "g"], [/^(word|words|単語|語彙|phrase|表現)$/i, "w"], [/^構造/, "s"]];
 function noteHtml(it) {
   // 「grammar：」「word：」「構造（如何 以下）：」「補足：」のような見出しをラベルにする
@@ -468,6 +711,8 @@ function sentHtml(part, idx) {
   return `<article class="card" id="c${idx}" data-i="${idx}" data-num="${esc(part.num)}"><div class="num">${esc(part.num)}</div><div>
     <p class="en">${inline(part.en)}</p>${py ? `<p class="py">${inline(py)}</p>` : ""}
     ${tr.length ? `<div class="tr" title="クリックで訳を表示">${tr.map(t => `<p>${inline(t).replace(/\n/g, "<br>")}</p>`).join("")}</div>` : ""}
+    <div class="rec"><button class="btn peek" data-act="peek">答えを見る</button><div class="ans" role="group" aria-label="${esc(part.num)} の文の記録">${[3, 2, 1].map(r =>
+      `<button class="btn" data-act="ans" data-r="${r}" aria-pressed="false">${ANS[r]}</button>`).join("")}</div><span class="rst"></span></div>
     ${other.map(t => `<p class="other">${inline(t).replace(/\n/g, "<br>")}</p>`).join("")}
     ${notes.length ? `<button class="btn nbtn" data-act="note">解説 ${notes.length}</button><ul class="notes">${notes.map(noteHtml).join("")}</ul>` : ""}
   </div></article>`;
@@ -475,16 +720,45 @@ function sentHtml(part, idx) {
 
 // ---------- シートを開く ----------
 const cache = new Map();
+function paintCard(c, slug) {
+  const st = stateOf((REC[slug] || {})[+c.dataset.i + 1], today), now = st && st.d === today ? st.r : 0;
+  $$('[data-act="ans"]', c).forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === now));
+  const prev = st && !now ? `${mdText(st.d)} ${ANS[st.r]}` : "";
+  $(".rst", c).innerHTML = !st ? "" : st.heard ? `<b>聴ける</b>${prev ? " · " + prev : ""}`
+    : st.due && !now ? `<span class="due">聴き直す文</span> · ${prev}` : `${prev ? prev + " · " : ""}${mdText(Math.max(st.from, today + 1))} から聴き直し`;
+}
+function paintSheet(s) {
+  const o = tallyNow(), b = o.by.get(s.s) || { heard: 0, read: 0, due: [] }, el = $(".srec", app);
+  if (!el) return;
+  el.innerHTML = `${seg3(b.heard, b.read, s.n)}<b>聴ける ${b.heard}</b> · <b>読める ${b.heard + b.read}</b> / ${s.n} 文　今週 <b>${o.total}</b> / ${loadGoal()} 文
+    ${b.due.length ? `<p class="chips">聴き直す文 ${b.due.length}：${b.due.slice(0, 30).map(i => `<a href="#" data-act="jump" data-i="${i - 1}">${esc(($("#c" + (i - 1)) || { dataset: { num: i } }).dataset.num)}</a>`).join("")}${b.due.length > 30 ? "ほか" : ""}</p>` : ""}`;
+  const wb = $(".wkbar", bar);
+  if (wb) wb.textContent = `今週 ${o.total} / ${loadGoal()}`;
+}
+const openedSheet = () => { const m = location.hash.match(/^#\/s\/(.+)$/); return m ? byPath(decodeURIComponent(m[1])) : null; };
+function paintPanel() {
+  const el = $(".panel", app), g = $("#goalbox");
+  if (onLib && el && (!g || g.hidden)) el.outerHTML = panelHtml(tallyNow());
+}
+function repaint() {
+  // 日付が変わったとき・別のタブで記録が変わったとき
+  today = dayOf(Date.now()); REC = loadRec();
+  if (onLib) { if (["q", "goaln", "newf"].includes(document.activeElement.id)) paintPanel(); else if (!editing) relib(); return; }
+  const s = openedSheet();
+  if (s && $(".srec", app)) { $$(".card", app).forEach(c => paintCard(c, s.s)); paintSheet(s); }
+}
 function applyPrefs() {
+  document.body.classList.toggle("hide-en", !PREFS.en);
   document.body.classList.toggle("hide-tr", !PREFS.tr);
   document.body.classList.toggle("hide-notes", !PREFS.notes);
   document.documentElement.style.setProperty("--z", ZOOM[PREFS.z] || 1);
   const set = (a, v) => { const b = $(`[data-act="${a}"]`, bar); if (b) b.setAttribute("aria-pressed", v); };
-  set("tr", PREFS.tr); set("notes", PREFS.notes);
+  set("en", PREFS.en); set("tr", PREFS.tr); set("notes", PREFS.notes);
 }
 async function openSheet(p) {
   if (io) { io.disconnect(); io = null; }
   const s = byPath(p);
+  today = dayOf(Date.now());
   setBar(`<a class="back" href="#/">← 一覧</a><span class="ttl"></span>`);
   if (!s) { app.innerHTML = `<div class="wrap"><p class="err">このシートは見つかりませんでした。</p><p><a href="#/">一覧に戻る</a></p></div>`; return; }
   const want = location.hash;
@@ -501,15 +775,17 @@ async function openSheet(p) {
   document.title = title + " — Listening Sheets";
   document.body.className = s.l === "zh" ? "zh" : "";
   setBar(`<a class="back" href="#/">← <span>一覧</span></a><span class="ttl">${esc(title)}</span>
-    <div class="seg"><button class="btn" data-act="tr" aria-pressed="${PREFS.tr}" title="日本語訳を表示する／隠す">訳</button>
+    <span class="wkbar"></span><div class="seg"><button class="btn" data-act="en" aria-pressed="${PREFS.en}" title="英文を表示する／隠す">英文</button>
+    <button class="btn" data-act="tr" aria-pressed="${PREFS.tr}" title="日本語訳を表示する／隠す">訳</button>
     <button class="btn" data-act="notes" aria-pressed="${PREFS.notes}" title="文法・単語の解説を表示する／隠す">解説</button>
     <button class="btn sq" data-act="zm" aria-label="文字を小さく">A−</button><button class="btn sq" data-act="zp" aria-label="文字を大きく">A+</button></div>`);
   const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent((s.c === UNSORTED ? "" : s.c + " ") + title);
   const ps = POS[p];
   let h = `<div class="wrap"><header class="shead"><div class="ch">${esc(folder)}</div><h1>${inline(title)}</h1>
-    <div class="m"><span>${s.n} 文</span>${s.c !== folder ? `<span>${esc(s.c)}</span>` : ""}<a href="${yt}" target="_blank" rel="noopener">YouTube で動画を探す ↗</a></div></header>`;
+    <div class="m"><span>${s.n} 文</span>${s.c !== folder ? `<span>${esc(s.c)}</span>` : ""}<a href="${yt}" target="_blank" rel="noopener">YouTube で動画を探す ↗</a></div><div class="srec"></div></header>`;
   if (ps && ps.i > 0) h += `<div class="banner"><span>前回は <b>#${esc(ps.num || ps.i + 1)}</b> まで読みました</span><button class="btn" data-act="resume">続きから</button></div>`;
-  h += `<p class="help">上の「訳」「解説」で表示を切り替えられます。訳を隠しているときは、ぼかした訳をクリックするとその文だけ出ます。</p>`;
+  h += `<p class="help">上の「英文」を押すと英文が隠れます。動画を聴いてから「答えを見る」で確かめ、聞き取れたかを押してください。もう一度押すと取り消せます。<br>
+    聞き取れなかった文は、${GAP} 日以上あけて聴き直し、聞き取れたら「聴ける」に入ります。訳と解説も、上のボタンで隠せます。</p>`;
   let idx = 0;
   for (const part of doc.parts) {
     if (part.k === "intro") { const g = genericHtml(part.lines); if (g) h += `<div class="intro">${g}</div>`; }
@@ -518,6 +794,8 @@ async function openSheet(p) {
   }
   h += `<div class="end"><a class="btn" href="#/">一覧に戻る</a></div></div>`;
   app.innerHTML = h;
+  $$(".card", app).forEach(c => paintCard(c, s.s));
+  paintSheet(s);
   applyPrefs();
   window.scrollTo(0, 0);
   write(K.last, { p });
@@ -541,7 +819,12 @@ function track(p, total) {
   track.arm = arm;
 }
 function sheetAct(act, b) {
-  if (act === "tr") { PREFS.tr = !PREFS.tr; $$(".card.show-tr").forEach(c => c.classList.remove("show-tr")); }
+  const card = b.closest(".card");
+  if (act === "ans") { const s = openedSheet(); if (s) { answer(s.s, +card.dataset.i + 1, +b.dataset.r); paintCard(card, s.s); paintSheet(s); } return; }
+  if (act === "peek") { peek(card); return; }
+  if (act === "jump") { const el = $("#c" + b.dataset.i); if (el) { track.arm && track.arm(); el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
+  if (act === "en") { PREFS.en = !PREFS.en; $$(".card.open").forEach(c => c.classList.remove("open", "show-tr")); }
+  else if (act === "tr") { PREFS.tr = !PREFS.tr; $$(".card.show-tr").forEach(c => c.classList.remove("show-tr")); }
   else if (act === "notes") { PREFS.notes = !PREFS.notes; $$(".card.show-notes").forEach(c => c.classList.remove("show-notes")); }
   else if (act === "zm") PREFS.z = Math.max(0, PREFS.z - 1);
   else if (act === "zp") PREFS.z = Math.min(ZOOM.length - 1, PREFS.z + 1);
@@ -554,7 +837,15 @@ function sheetAct(act, b) {
   write(K.prefs, PREFS);
   applyPrefs();
 }
+function peek(card) {
+  // 答えを見る: その文の英文と訳を出す
+  card.classList.add("open", "show-tr");
+  const b = $('[data-act="ans"]', card);
+  if (b) b.focus({ preventScroll: true });
+}
 function sheetClick(e) {
+  const c = e.target.closest(".card");
+  if (c && !PREFS.en && !c.classList.contains("open")) { if (e.target.closest(".en, .py, .tr, .other")) peek(c); return; }
   const tr = e.target.closest(".tr");
   if (tr && !PREFS.tr) tr.closest(".card").classList.toggle("show-tr");
 }
@@ -572,7 +863,15 @@ bar.addEventListener("click", e => { const b = e.target.closest("[data-act]"); i
     return;
   }
   window.addEventListener("hashchange", route);
+  window.addEventListener("storage", e => { if (e.key === K.rec || e.key === K.goal || e.key === null) repaint(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && dayOf(Date.now()) !== today) repaint(); });
   route();
+  try {
+    const r = await fetch("words.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    WORDS = cleanWords(await r.json());
+  } catch (e) { wordsErr = true; }
+  paintPanel();
 })();
 </script>
 </body>
