@@ -9,6 +9,7 @@
 # 既にあるチャンネルなら ls site/sheets/ に出ている名前と一字一句そろえる。
 # git push と gh は、Claude Code のサンドボックスの中からは TLS エラーで失敗するので、外で実行する。
 set -eu
+echo "2026-12-29 に移った。~/my_project/vocab-drill/tools/add_sheet.sh を使う" >&2; exit 1
 
 [ $# -eq 2 ] || { echo "使い方: tools/add_sheet.sh <シートの md> <チャンネル名>" >&2; exit 2; }
 src=$1
