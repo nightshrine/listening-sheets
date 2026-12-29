@@ -1,5 +1,7 @@
 # Listening Sheets
 
+**2026-12-29 に [Vocab Drill](https://github.com/nightshrine/vocab-drill) のListening タブに移りました。** 今の公開先は https://nightshrine.github.io/vocab-drill/#listening です。このリポジトリの `site/index.html` は、そこへ移すだけのページです。直すのは新しいリポジトリで行います。下は移る前の説明です。
+
 YouTube の英語（と中国語）の動画を、1 文ずつ日本語訳と文法・単語の解説つきで読むシートを、ブラウザで見るためのページです。
 
 公開先: https://nightshrine.github.io/listening-sheets/
