@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""site/sheets/ のシートを調べて、アプリが読む一覧 site/sheets.json を作る。
+"""site/sheets/ のシートを調べて、アプリが読む一覧 site/sheets.json と、語の表 site/words.json を作る。
 
-  python3 tools/build.py           シートの形を確かめてから site/sheets.json を書く（GitHub Actions も公開前にこれを実行する）
+  python3 tools/build.py           シートの形を確かめてから 2 つの JSON を書く（GitHub Actions も公開前にこれを実行する）
   python3 tools/build.py --check   確かめるだけ（書かない）。シートを足す PR の前に通す
 
 シートの置き場は site/sheets/<チャンネル名>/<スラッグ>.md。フォルダ名がそのままアプリのフォルダ名
-（チャンネル名）になる。sheets.json はコミットしない（Actions が毎回作る）。
+（チャンネル名）になる。sheets.json と words.json はコミットしない（Actions が毎回作る）。
+
+words.json は「聴ける語・読める語」を数えるための、文ごとの単語（英語のシートだけ）:
+  w = 語を空白でつないだもの（多く出る順） / l = 各語のレベル（1〜6 = A1〜C2）の数字を並べたもの
+  s = {スラッグ: [文ごとの、w の何番目かの一覧]}
 
 確かめること（1 つでも外れたら終了コード 1）:
   - site/sheets/ の直下ではなく、チャンネルのフォルダの中にある
@@ -18,6 +22,9 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
+
+import words
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -59,6 +66,23 @@ def read_sheet(path, rel):
     return info, errs
 
 
+def word_table(sheets):
+    """英語のシートの、文ごとの語（原形）"""
+    table, count, per = words.load(), Counter(), {}
+    for s in sheets:
+        if s["l"] != "en":
+            continue
+        with open(os.path.join(SHEETS, s["p"]), encoding="utf-8") as f:
+            heads = [m.group(2) for m in map(SENT.match, f.read().replace("\r\n", "\n").split("\n")) if m]
+        per[s["s"]] = [words.words_of(h, table) for h in heads]
+        for ws in per[s["s"]]:
+            count.update(ws)
+    order = sorted(count, key=lambda w: (-count[w], w))
+    num = {w: i for i, w in enumerate(order)}
+    return {"w": " ".join(order), "l": "".join(str(words.LEVELS.index(table[w]) + 1) for w in order),
+            "s": {k: [sorted(num[w] for w in ws) for ws in v] for k, v in per.items()}}
+
+
 def main():
     check_only = "--check" in sys.argv[1:]
     sheets, bad = [], 0
@@ -91,6 +115,10 @@ def main():
     with open(os.path.join(SITE, "sheets.json"), "w", encoding="utf-8") as f:
         json.dump({"sheets": sheets}, f, ensure_ascii=False, separators=(",", ":"))
     print("wrote site/sheets.json")
+    data = word_table(sheets)
+    with open(os.path.join(SITE, "words.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"wrote site/words.json  {len(data['l'])} 語")
 
 
 if __name__ == "__main__":
